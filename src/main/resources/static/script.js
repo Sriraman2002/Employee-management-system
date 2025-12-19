@@ -1,36 +1,28 @@
-const api = "http://localhost:8081/api/employees";
-
 function addEmployee() {
-  fetch(api, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      name: document.getElementById("name").value,
-      email: document.getElementById("email").value,
-      department: document.getElementById("dept").value,
-      salary: document.getElementById("salary").value
-    })
-  }).then(() => load());   // ✅ call correct function
-}
+    let name = document.getElementById("name").value.trim();
+    let email = document.getElementById("email").value.trim();
+    let dept = document.getElementById("dept").value.trim();
+    let salary = document.getElementById("salary").value.trim();
 
-function load() {
-  fetch(api)
-    .then(r => r.json())
-    .then(d => {
-      document.getElementById("list").innerHTML = "";
-      d.forEach(e => {
-        document.getElementById("list").innerHTML +=
-          `<li>${e.name} - ${e.department}
-            <button onclick="del(${e.id})">X</button>
-           </li>`;
-      });
-    });
-}
+    if (name === "" || email === "" || dept === "" || salary === "") {
+        alert("Please fill all fields");
+        return;
+    }
 
-function del(id) {
-  fetch(api + "/" + id, { method: "DELETE" })
-    .then(() => load());
-}
+    let li = document.createElement("li");
+    li.innerHTML = `
+        <b>Name:</b> ${name}<br>
+        <b>Email:</b> ${email}<br>
+        <b>Department:</b> ${dept}<br>
+        <b>Salary:</b> ₹${salary}
+    `;
 
-// Load employees when page opens
-load();
+    // IMPORTANT: append (do not overwrite)
+    document.getElementById("list").appendChild(li);
+
+    // Clear inputs
+    document.getElementById("name").value = "";
+    document.getElementById("email").value = "";
+    document.getElementById("dept").value = "";
+    document.getElementById("salary").value = "";
+}
