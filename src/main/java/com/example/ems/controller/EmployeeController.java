@@ -9,7 +9,6 @@ import com.example.ems.service.EmployeeService;
 @CrossOrigin("*")
 public class EmployeeController {
  private final EmployeeService service;
- 
  public EmployeeController(EmployeeService service){this.service=service;}
  @PostMapping public Employee add(@RequestBody Employee e){return service.saveEmployee(e);}
  @GetMapping public List<Employee> all(){return service.getAllEmployees();}
